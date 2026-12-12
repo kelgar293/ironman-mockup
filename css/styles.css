@@ -1,0 +1,102 @@
+:root {
+  color-scheme: light;
+  --red: #cb102b;
+  --ink: #191919;
+  --paper: #f0f0f0;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+button, summary { cursor: pointer; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid #267b91; outline-offset: 4px; }
+.site-header { background: #fff; border-bottom: 4px solid var(--red); }
+.bar, main { width: min(1120px, 100% - 2rem); margin-inline: auto; }
+.bar { display: flex; align-items: center; gap: clamp(.35rem, 2vw, 1.3rem); min-height: 68px; }
+.brand { font-size: clamp(1.1rem, 5vw, 1.6rem); font-weight: 950; letter-spacing: -.06em; text-decoration: none; }
+.brand span { color: var(--red); }
+.demo { font-size: .66rem; font-weight: 750; text-transform: uppercase; color: #555; border: 1px solid #d4d4d4; padding: .26em .45em; white-space: nowrap; }
+.notifications { margin-left: auto; }
+.avatar-link { flex: none; }
+.avatar-link img, .profile img { display: block; object-fit: cover; border-radius: 50%; }
+details { position: relative; }
+summary { list-style: none; min-width: 39px; min-height: 44px; display: grid; place-items: center; }
+summary::-webkit-details-marker { display: none; }
+.menu summary { font-size: 1.4rem; }
+.popover { position: absolute; top: calc(100% + .35rem); left: 0; z-index: 2; width: min(240px, 72vw); background: #fff; padding: 1rem; box-shadow: 0 5px 20px #0003; border-top: 3px solid var(--red); }
+.notifications .popover { left: auto; right: 0; }
+.popover a { display: block; padding-block: .35rem; }
+.greeting { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-block: 1.6rem 1rem; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(1.55rem, 4vw, 2.15rem); }
+.button, .secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .65rem .9rem; border: 0; font-weight: 700; text-decoration: none; }
+.button { background: var(--red); color: #fff; }
+.button:hover { background: #a60c24; }
+.button:disabled { background: #414141; cursor: default; }
+.secondary { background: #eee; color: var(--ink); }
+.giveaway { position: relative; isolation: isolate; overflow: hidden; background: #201d1d; color: #fff; border-bottom: 4px solid var(--red); }
+.giveaway-photo { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #171414 3%, #171414ee 38%, #17141440 100%), url(../assets/san-salvador.webp) center / cover; }
+.giveaway-body { max-width: 37rem; padding: clamp(1rem, 4vw, 2.25rem); }
+.eyebrow { color: #fff; background: var(--red); padding: .27rem .55rem; width: fit-content; text-transform: uppercase; letter-spacing: .09em; font-size: .73rem; font-weight: 800; }
+.giveaway h2 { margin-top: .65rem; font-size: clamp(1.85rem, 4vw, 3.25rem); text-transform: uppercase; line-height: 1.04; letter-spacing: -.045em; }
+.giveaway p { line-height: 1.45; }
+.event-details { font-weight: 700; margin-block: .65rem; }
+.event-details span { padding-inline: .2rem; }
+.giveaway .button { margin-top: 1rem; }
+.fine-print { margin-top: .6rem; font-size: .8rem; color: #eee; }
+.profile { background: #202020; color: white; border-radius: 12px; padding: 1.25rem; display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: center; column-gap: .85rem; }
+.profile img { grid-row: span 2; }
+.profile h2 { font-size: 1.25rem; }
+.profile p { color: #c5c5c5; }
+#races { margin-block: 1.5rem 2.5rem; }
+#races h2 { margin-bottom: .55rem; font-size: 1.3rem; }
+.race-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.race { background: #fff; overflow: hidden; border-radius: 5px; box-shadow: 0 1px 3px #0002; }
+.race img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+.race div { padding: 1rem; }
+.race h3 { font-size: 1.03rem; text-transform: uppercase; }
+.race p { margin-top: .55rem; line-height: 1.6; color: #444; }
+.race a { display: inline-block; margin-top: .55rem; color: #a60c24; font-weight: 700; }
+dialog { border: 0; border-top: 4px solid var(--red); padding: 0; width: min(440px, 100% - 2rem); }
+dialog::backdrop { background: #0009; }
+.dialog-body { padding: 1.25rem; }
+.dialog-body h2, .dialog-body p { margin-bottom: .65rem; }
+.dialog-body form { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; margin-top: 1rem; }
+
+@media (min-width: 850px) {
+  .profile { align-self: start; grid-template-columns: 1fr; justify-items: start; gap: .4rem; }
+  .profile img { grid-row: auto; margin-bottom: .35rem; }
+}
+@media (max-width: 599px) {
+  .giveaway-photo { background-position: 58% center; }
+  .event-details span { display: none; }
+  .event-details time { display: block; }
+  .race-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .35rem; }
+  .race { flex: 0 0 82%; scroll-snap-align: start; }
+}
+
+.rail, .profile-heading { display: none; }
+.profile-panel { margin-top: 1rem; }
+.race-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 1000px) {
+  .shell { display: grid; grid-template-columns: minmax(160px, 13vw) minmax(0, 1fr); min-height: calc(100vh - 72px); }
+  .bar { width: calc(100% - 3rem); }
+  .menu { display: none; }
+  .rail { display: block; background: #191919; color: #fff; padding-top: .65rem; }
+  .rail a { display: flex; align-items: center; gap: .7rem; text-decoration: none; padding: 1rem; border-left: 3px solid transparent; }
+  .rail a span { width: 1.1rem; text-align: center; }
+  .rail .rail-home, .rail a:hover { background: #2b2b2b; border-color: var(--red); }
+  .rail .rail-home span { color: #fb344e; }
+  main { width: min(1440px, 100% - 5vw); display: grid; grid-template-columns: minmax(0, 1fr) minmax(205px, 24%); grid-template-areas: "greeting greeting" "giveaway giveaway" "races profile"; column-gap: 1rem; align-content: start; }
+  .greeting { grid-area: greeting; }
+  .giveaway { grid-area: giveaway; }
+  .giveaway-photo { background-image: linear-gradient(90deg, #171414 3%, #171414ef 37%, #17141405 85%), url(../assets/salvador-plaza.webp); background-size: cover, auto 145%; background-position: center, right center; background-repeat: no-repeat; }
+  .profile-panel { grid-area: profile; margin-top: 1.5rem; }
+  .profile-heading { display: block; font-size: 1.3rem; margin-bottom: .55rem; }
+  .profile { justify-items: center; text-align: center; border-radius: 0; background: repeating-linear-gradient(135deg, #222 0 7px, #303030 7px 8px); }
+  .profile img { width: clamp(90px, 9vw, 150px); height: auto; aspect-ratio: 1; }
+  #races { grid-area: races; }
+}
