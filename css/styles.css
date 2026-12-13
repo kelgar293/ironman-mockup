@@ -111,3 +111,27 @@ h1 { font-size: clamp(1.55rem, 4vw, 2.15rem); }
 }
 .confirmation-details dt { color: #555; font-size: .83rem; }
 .confirmation-details dd { margin: .15rem 0 0; font-weight: 700; }
+
+/* Dashboard mockup refresh */
+.brand {font-family: Impact, "Arial Black", sans-serif;font-size:clamp(1.65rem,5.5vw,2.5rem);letter-spacing:-.055em;line-height:1;white-space:nowrap;}
+.brand .mdot {position:relative;color:var(--red);}
+.brand .mdot::before {content:"";position:absolute;width:.43em;height:.43em;border-radius:50%;background:var(--red);top:-.36em;left:50%;transform:translateX(-50%);}
+.brand small {font: .28em Arial;letter-spacing:0;}
+.brand-chevron {width:12px;height:12px;border-right:3px solid #888;border-bottom:3px solid #888;transform:rotate(45deg);margin-left:.5rem;}
+.bar {min-height:84px;}
+.giveaway {display:grid;grid-template-columns:clamp(52px,15%,120px) minmax(0,1fr);align-items:start;background:#fff;color:var(--ink);border:0;border-left:7px solid var(--red);border-radius:12px;box-shadow:0 3px 8px #0001;}
+.giveaway-icon {color:var(--red);padding:1rem .5rem;margin-top:1rem;border-right:1px solid #ddd;}
+.giveaway-icon svg {width:100%;max-width:70px;display:block;margin:auto;}
+.giveaway-body {max-width:none;padding:clamp(.85rem,3vw,1.5rem);}
+.giveaway .eyebrow {background:none;color:var(--red);padding:0;font-size:clamp(1rem,3vw,1.5rem);letter-spacing:0;font-weight:800;margin-bottom:.35rem;}
+.giveaway h2 {font-size:clamp(1.05rem,3vw,1.75rem);letter-spacing:0;margin-top:.25rem;line-height:1.2;}
+.giveaway .event-details {font-weight:400;font-size:.9rem;}
+.giveaway .button {display:flex;width:100%;border-radius:5px;margin-top:.75rem;}
+.profile {grid-template-columns:auto 1fr auto;justify-items:start;text-align:left;gap:.25rem .8rem;border-radius:12px;background:#202020;}
+.profile img {grid-row:1 / span 2;width:64px;height:64px;margin:0;}
+.profile h2 {grid-column:2;grid-row:1;}
+.profile p {grid-column:2;grid-row:2;}
+.profile-link {grid-column:3;grid-row:1 / span 2;color:#aaa;text-decoration:none;font-size:.85rem;}
+.club {grid-column:1 / -1;justify-self:stretch;text-align:center;border:1px solid #555;border-radius:5px;padding:.65rem;margin-top:1rem;}
+.demo-note {font-size:.75rem;color:#666;margin:1rem 0;grid-column:1/-1;}
+@media(min-width:1000px){main {grid-template-columns:minmax(0,1fr);grid-template-areas:"greeting" "giveaway" "profile" "races";max-width:1120px;}.profile-heading{display:none;}.profile-panel{margin-top:1rem;}}
